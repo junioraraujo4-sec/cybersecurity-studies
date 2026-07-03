@@ -4,7 +4,6 @@
 
 ## 📚 Currently Studying
 
-- TryHackMe — Pre Security path
 - Google Cybersecurity Certificate (Coursera) — in progress
 
 ---
@@ -35,9 +34,7 @@
 
 - [x] Started cybersecurity studies
 - [x] Created study repository
-- [x] Completed first TryHackMe room
-- [x] Learned networking fundamentals
-- [ ] Complete TryHackMe Pre-Security
+- [x] Complete Cisco NetAcad Introduction to Cybersecurity ✅
 - [ ] Complete Google Cybersecurity Certificate
 - [ ] Complete SOC Level 1
 - [ ] Complete Jr Penetration Tester
