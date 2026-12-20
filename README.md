@@ -1,46 +1,56 @@
 # 🛡️ Cybersecurity Studies — Junior Araújo
 
----
+My journey learning cybersecurity from scratch, focused on **SOC analysis**: notes, labs and write-ups.
 
 ## 📚 Currently Studying
 
-- Google Cybersecurity Certificate (Coursera) — in progress
+- **Google Cybersecurity Certificate (Coursera)** — course 3 of 8: Networks and Network Security
+- **DIO + AWS Cybersecurity Bootcamp** — [track](https://web.dio.me/track/aws-ciberseguranca)
+- **Cisco NetAcad — Junior Cybersecurity Analyst Career Path** — course 1 of 6 done (Introduction to Cybersecurity, July 2026); next: Networking Basics
 
----
+## 🧪 Hands-on
 
-## 🛠️ Tools I'm Learning
-
-- Kali Linux
-- dirb
-- Wireshark (soon)
-- SIEM (soon)
-- Python (soon)
-
----
+- Mapped my own home network with `ipconfig` and `nmap -sn`
+- Read packet captures in Wireshark and wrote display filters
+- Documented the network architecture in a lab diagram
 
 ## 📂 Repository Structure
 
-| Folder | Content |
+| Path | Content |
 |---|---|
-| [networking](./networking/notes.md) | Networking fundamentals notes |
-| linux | Linux basics and commands (coming soon) |
-| tryhackme | Write-ups and challenge notes (coming soon) |
-| google-cybersecurity | Google course notes (coming soon) |
-| tools | Tools reference and commands (coming soon) |
+| [networking/notes.md](networking/notes.md) | Networking fundamentals: devices, identifiers, topologies |
+| [networking/nmap.md](networking/nmap.md) | Nmap notes: host discovery, port scan, reading the output |
+| [networking/wireshark.md](networking/wireshark.md) | Wireshark notes: columns, filters, TLS, what you can and cannot see |
+| [networking/glossary.md](networking/glossary.md) | Acronyms and terms I keep forgetting |
+| [networking/labs/home-network/](networking/labs/home-network/) | Lab: my home network diagram |
 
----
+## 🎯 Focus
 
-## 📈 Study Roadmap
+- SOC analysis: monitoring, detecting and responding to incidents
+- I have not done penetration testing projects yet — my labs are about my own network, Nmap and Wireshark
 
-- [x] Started cybersecurity studies
-- [x] Created study repository
-- [x] Complete Cisco NetAcad Introduction to Cybersecurity ✅
-- [ ] Complete Google Cybersecurity Certificate
-- [ ] Complete SOC Level 1
-- [ ] Complete Jr Penetration Tester
-- [ ] Get eJPT certification
+## 🛠️ Tools
+
+- Nmap, Wireshark, Zenmap
+- Linux CLI (Kali Linux — learning)
+- Windows network commands (`ipconfig`, `ping`, `nslookup`, `nbtstat`, `arp`)
+- Git and GitHub
+
+## 📈 Roadmap
+
+- [x] Start cybersecurity studies
+- [x] Create GitHub profile and study repository
+- [x] Complete Cisco NetAcad Introduction to Cybersecurity (course 1 of the Cisco Junior Cybersecurity Analyst Career Path)
+- [ ] Complete Cisco NetAcad Junior Cybersecurity Analyst Career Path (1 of 6 courses done)
+- [ ] Complete Google Cybersecurity Certificate (course 3 of 8)
+- [ ] Complete DIO + AWS Cybersecurity Bootcamp
+- [ ] Complete TryHackMe SOC Level 1 path
 - [ ] Get CompTIA Security+
+- [ ] First cybersecurity job (SOC)
 
----
+## ⚠️ Ethics
 
+All labs and commands here were run on my own devices and in authorized environments.
+**Never use security tools on a network or system without written permission.**
 
+_Last updated: December 2026_
