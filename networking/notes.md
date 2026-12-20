@@ -52,4 +52,30 @@
 ## Security Lessons
 
 - A switch sends a packet only to the destination MAC. That is why a packet capture on one PC does not see the other PCs' traffic.
-- Wi-Fi works like a switch: each device receives only its own unicast frames. Broadcast and
+- Wi-Fi works like a switch: each device receives only its own unicast frames. Broadcast and ARP/mDNS messages are visible to everyone.
+- Routers often include a firewall, but a firewall is only one layer of defense.
+- The **default gateway** is the router's IP. Your device talks to the router first.
+- **HTTPS/TLS** hides the content of connections. You can see which site was contacted (DNS, TLS handshake), but not what was typed.
+- A **network diagram** helps analysts see the architecture and think about where protection is needed.
+
+---
+
+## 🔧 First Command Learned
+
+```bash
+dirb http://target.com
+```
+- Scans for hidden directories on websites
+- Tests hundreds of names automatically
+- `dirb` is an older tool — **gobuster** and **ffuf** are common today
+- **Only use in authorized environments or labs**
+
+### Vulnerability Found: Broken Access Control
+
+- When restricted pages are accessible without login
+- One of the most common vulnerabilities in the real world
+
+---
+
+> ⚠️ **Golden Rule:** Never use security tools on real targets without written permission.
+> This is a crime in Brazil and worldwide.
