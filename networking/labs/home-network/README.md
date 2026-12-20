@@ -1,52 +1,52 @@
-# Diagrama da minha rede doméstica
+# My home network diagram
 
-Exercício prático de fundamentos de redes: descobri quais aparelhos estão na minha rede de casa e desenhei como eles se conectam.
+Hands-on networking fundamentals exercise: I found out which devices are on my home network and drew how they connect.
 
-![Diagrama da rede da minha casa](rede-casa.svg)
+![Diagram of my home network](rede-casa.svg)
 
-## Por que eu fiz este projeto
+## Why I did this project
 
-Estou estudando redes e segurança do zero, na prática. Para entender como uma rede funciona, eu precisava primeiro enxergar a minha própria rede: quantos aparelhos existem, como se conectam e por onde o tráfego passa. Este é o resultado dessa observação.
+I am learning networking and security from scratch, in practice. To understand how a network works, I first needed to see my own network: how many devices exist, how they connect and where the traffic goes. This is the result of that observation.
 
-## Como eu descobri os aparelhos
+## How I found the devices
 
-1. **`ipconfig /all`** — vi os dados do meu computador: IP, máscara, gateway padrão, DNS e endereço MAC das placas de rede.
-2. **`nmap -sn 192.168.0.0/24`** — listei os hosts ativos da rede, com IP e MAC de cada um.
-3. **`ping -a`** e **`arp -a`** — tentei ver o nome dos aparelhos.
-4. **Análise do MAC** — consultei o prefixo do fabricante e observei MACs aleatórios (aparelhos que escondem o fabricante).
-5. **Wireshark** — observei o tráfego do meu computador e mensagens gerais da rede (ARP, mDNS, SSDP, DHCP) para entender o que é possível ver sem invadir a privacidade de ninguém.
+1. **`ipconfig /all`** — saw the details of my computer: IP, subnet mask, default gateway, DNS and the MAC address of the network adapters.
+2. **`nmap -sn 192.168.190.0/24`** — listed the active hosts on the network, with the IP and MAC of each one.
+3. **`ping -a`** and **`arp -a`** — tried to see the device names.
+4. **MAC analysis** — checked the vendor prefix and noticed random MACs (devices that hide the vendor).
+5. **Wireshark** — watched my computer's traffic and general network messages (ARP, mDNS, SSDP, DHCP) to understand what is possible to see without invading anyone's privacy.
 
-## O que cada dispositivo faz
+## What each device does
 
-| Dispositivo | O que faz | Camada |
+| Device | What it does | Layer |
 |---|---|---|
-| Internet (ISP) | Rede externa, não confiável | — |
-| Modem | Recebe o sinal da operadora (fibra/cabo) e entrega a internet ao router | Física |
-| Router Wi-Fi | Distribui IPs (DHCP), resolve nomes (DNS), faz o gateway e tem firewall embutido | Rede |
-| Access point | Emissor de Wi-Fi, dentro do próprio router | Enlace |
-| PC por cabo | Meu computador pela placa Ethernet (mais estável e rápido) | — |
-| PC por Wi-Fi | Meu computador pela rede sem fio | — |
-| Celulares | Aparelhos da família conectados pelo Wi-Fi | — |
-| Outro aparelho | Aparelho visto pelo Nmap que não consegui identificar | — |
+| Internet (ISP) | External network, not trusted | — |
+| Modem | Receives the signal from the provider (fiber/cable) and delivers the internet to the router | Physical |
+| Wi-Fi router | Hands out IPs (DHCP), resolves names (DNS), is the gateway and has a built-in firewall | Network |
+| Access point | Wi-Fi emitter, inside the router itself | Data link |
+| Notebook (Wi-Fi) | My computer connected to the wireless network | Data link |
+| Phone 1 and Phone 2 | Family phones connected to Wi-Fi (they use a random MAC) | Data link |
+| Smart device | Device connected to the Tuya platform (plug, bulb or camera) | — |
+| Unknown 1 and Unknown 2 | Devices seen by Nmap that I could not identify | — |
 
-## O que eu aprendi sobre segurança
+## What I learned about security
 
-- O **hub** repetia tudo para todas as portas, então qualquer um podia ouvir o tráfego dos outros. O **switch** usa uma tabela MAC ↔ porta e entrega cada pacote só ao dono.
-- O **Wi-Fi** funciona parecido com um switch: cada estação recebe só os pacotes dela. Por isso, no Wireshark eu vejo o tráfego do meu PC e mensagens gerais (broadcast, ARP, mDNS), não o conteúdo dos celulares.
-- O **router tem firewall embutido**, mas o firewall é só uma das defesas. Na minha rede, o painel do router está protegido por senha.
-- O **gateway padrão** é o IP do router. Os aparelhos de casa conversam com o router primeiro; o router decide o que sai para a internet.
-- **HTTPS/TLS** protege o conteúdo das conexões. Dá para ver *qual* site foi acessado pelo DNS e pelo handshake, mas não o que a pessoa digitou, a senha ou a mensagem.
-- **MAC aleatório**: celulares modernos trocam o endereço MAC para não revelar o fabricante. É um recurso de privacidade.
-- **Diagrama de rede**: desenhar a rede ajuda a visualizar a arquitetura e pensar onde ficam os pontos que precisam de proteção.
+- The **hub** repeated everything to every port, so anyone could listen to other people's traffic. The **switch** uses a MAC ↔ port table and delivers each packet only to its owner.
+- **Wi-Fi** works in a similar way to a switch: each station receives only its own packets. That is why, in Wireshark, I see my PC's traffic and general messages (broadcast, ARP, mDNS), not the content of the phones.
+- The **router has a built-in firewall**, but the firewall is only one of the defenses. On my network, the router panel is protected by a password.
+- The **default gateway** is the IP of the router. Home devices talk to the router first; the router decides what goes out to the internet.
+- **HTTPS/TLS** protects the content of connections. You can see *which* site was accessed through DNS and the handshake, but not what the person typed, the password or the message.
+- **Random MAC**: modern phones change their MAC address so they do not reveal the vendor. It is a privacy feature.
+- **Network diagram**: drawing the network helps to visualize the architecture and to think about where the points that need protection are.
 
-## Privacidade
+## Privacy
 
-Os endereços IP das máquinas, os endereços MAC e os nomes reais dos aparelhos foram trocados por rótulos genéricos. Só a faixa privada de rede (`192.168.0.0/24`) é mencionada, porque ela não identifica ninguém.
+The IP addresses of the machines, the MAC addresses and the real device names were replaced by generic labels. Only the private network range (`192.168.190.0/24`) is mentioned, because it does not identify anyone.
 
-## Arquivos
+## Files
 
-| Arquivo | Descrição |
+| File | Description |
 |---|---|
-| `rede-casa.drawio` | Diagrama editável (abra no [draw.io](https://app.diagrams.net) ou no VS Code com a extensão Draw.io) |
-| `rede-casa.svg` | Imagem do diagrama usada no README |
-| `README.md` | Este arquivo |
+| `rede-casa.drawio` | Editable diagram (open it in [draw.io](https://app.diagrams.net) or in VS Code with the Draw.io extension) |
+| `rede-casa.svg` | Diagram image used in the README |
+| `README.md` | This file |
