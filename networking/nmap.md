@@ -10,6 +10,7 @@ Think of it as a **census**: it asks "who is on this network and what are they o
 ```bash
 nmap -sn 192.168.0.0/24
 ```
+
 - `-sn` = no port scan, just check which hosts are online (ping scan)
 - `/24` = the whole local network (254 possible addresses)
 - Output shows each host's IP, MAC address and the hardware vendor
@@ -24,6 +25,7 @@ nmap -sT -p 22,53,80,443,631,8009,9100 192.168.0.0/24
 - `-sT` = TCP connect scan (does not need administrator privileges)
 - `-p` = list of ports to test
 - Useful home ports to recognize:
+
 | Port | Service | Often found on |
 |---|---|---|
 | 22 | SSH | Linux machines, Raspberry Pi |
@@ -55,6 +57,7 @@ MAC Address: XX:XX:XX:XX:XX:XX (Unknown)
 - **Host is up** → the device answered
 - **MAC Address** → the physical address of the network card
 - **(Unknown)** as vendor → the MAC is probably randomized
+- Some lines have no MAC at all → it answered through the gateway or a virtual adapter
 
 ### MAC address: real or random?
 
